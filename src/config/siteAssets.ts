@@ -1,3 +1,4 @@
+
 export type PortfolioCategory =
   | "All"
   | "Architecture"
@@ -12,31 +13,26 @@ export interface PortfolioItem {
   location: string;
   year: string;
   image: string;
+  images: string[];
   description: string;
 }
 
 /**
  * KONFIGURASI TERPUSAT ASET & INFORMASI PERUSAHAAN
- * Cukup ubah path gambar di file ini setelah Anda menambahkan file ke folder `public/images/`.
- * Contoh: "/images/logo-project-sej.png" atau "/images/hero-architecture.jpg"
+ * Simpan gambar lokal di folder public/images/.
  */
 export const SITE_ASSETS = {
-  // Isi dengan path logo Anda di public/images/ (contoh: "/images/logo-project-sej.png").
-  // Jika dikosongkan (""), website akan otomatis menampilkan placeholder logo tipografi Project SEJ.
-  logoUrl: "",
+  logoUrl: "/images/logo-sej.png",
   logoAlt: "Logo Project SEJ",
 
-  // Gambar utama Hero Section
   heroImage:
     "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80",
   heroImageAlt: "Arsitektur Bangunan Modern Project SEJ",
 
-  // Gambar section About Us
   aboutImage:
     "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
   aboutImageAlt: "Perencanaan Arsitektur dan Konstruksi Project SEJ",
 
-  // Gambar section Why Choose Us
   whyChooseUsImage:
     "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
   whyChooseUsImageAlt: "Tim Konstruksi Profesional Project SEJ",
@@ -76,13 +72,17 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   "All",
   "Architecture",
   "Interior",
-  "Residential",
   "Construction",
 ];
 
 /**
  * DATA PORTOFOLIO PROYEK
- * Ganti properti `image` dengan path file di `public/images/` (contoh: "/images/proyek-01.jpg")
+ *
+ * image  = foto utama/default
+ * images = kumpulan foto galeri untuk setiap proyek
+ *
+ * Foto di bawah masih menggunakan foto referensi Unsplash.
+ * Ganti dengan foto proyek asli Project SEJ jika sudah tersedia.
  */
 export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   {
@@ -92,7 +92,13 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     location: "Makassar",
     year: "2024",
     image:
+      "/images/project-01.jpg",
+    images: [
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
+    ],
     description:
       "Hunian modern dua lantai dengan pencahayaan alami maksimal, sirkulasi udara tropis, dan tata ruang fungsional untuk keluarga.",
   },
@@ -103,7 +109,13 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     location: "Makassar",
     year: "2024",
     image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+      "/images/project-01.jpg",
+    images: [
+      "/images/project-01.01.jpg",
+      "/images/project-01.02.jpg",
+      "/images/project-01.03.jpg",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
+    ],
     description:
       "Perancangan arsitektur bangunan komersial modern yang mengedepankan efisiensi ruang, karakter visual tegas, dan ketahanan struktur.",
   },
@@ -114,7 +126,11 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     location: "Makassar",
     year: "2024",
     image:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
+      "/images/project-02.jpg",
+    images: [
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
+    ],
     description:
       "Penataan interior ruang keluarga dan ruang makan berkonsep hangat dengan material kayu natural dan pencahayaan ambient.",
   },
@@ -125,7 +141,13 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     location: "Makassar & Sekitarnya",
     year: "2023",
     image:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
+      "/images/project-03.jpg",
+    images: [
+      "/images/project-03.01.jpg",
+      "/images/project-03.02.jpg",
+      "/images/project-03.03.jpg",
+      "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+    ],
     description:
       "Pelaksanaan konstruksi struktur bertingkat dengan pengawasan mutu ketat dan standar keselamatan kerja profesional.",
   },
@@ -137,6 +159,12 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     year: "2024",
     image:
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1497366858526-0766cadbe8fa?auto=format&fit=crop&w=1200&q=80",
+    ],
     description:
       "Desain interior ruang kerja profesional yang mendukung produktivitas tim serta menghadirkan kesan elegan bagi klien.",
   },
@@ -148,6 +176,12 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     year: "2023",
     image:
       "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
+    ],
     description:
       "Konsep arsitektur hunian privat yang menyatukan area indoor dan taman dalam untuk kenyamanan jangka panjang.",
   },
